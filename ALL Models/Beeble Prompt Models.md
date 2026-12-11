@@ -11,6 +11,8 @@ Source: docs.beeble.ai/help/credit-policy (read 2026-12-09). Plans: Creator $19/
 | GPT Image 2.6 | OpenAI | Image Generator | Image | Per image by quality, 1K/2K/4K: Low 1/3/4, Med 2/4/6, High 5/5/8, X-High 8/8/13, Max 17/18/29 | Yes | Images (up to 16, varies) |  |
 | GPT Image 2.5 | OpenAI | Image Generator | Image | Per image by quality: Low/Med 1, High 4, X-High 6, Max 13 | Yes | Images (up to 16, varies) |  |
 | GPT Image 2 | OpenAI | Image Generator | Image | 4 per image; 16 high quality | Yes | Images (up to 16, varies) |  |
+| Nano Banana 3 | Google | Image Generator | Image | 2 (1K) / 3 (2K) / 7 (4K) / 18 (8K) per image; Layered SVG (2K) 20 | Yes | Images (up to 16, varies) | Newest, Dec 2026 |
+| Nano Banana 3 Layers | Google | Image Generator | Layers | 20 per run (up to 5 layers) | Yes | Image | Splits an image into layers |
 | Nano Banana 2.1 | Google | Image Generator | Image | 2 (1K) / 3 (2K) / 5 (4K) per image | Yes | Images (up to 16, varies) |  |
 | Nano Banana 2 Lite | Google | Image Generator | Image | 2 per image (1K) | Yes | Images (up to 16, varies) |  |
 | Nano Banana 2 | Google | Image Generator | Image | 4 (1K/2K) / 6 (4K) per image | Yes | Images (up to 16, varies) |  |

@@ -2,7 +2,7 @@
 
 **GOOGLE · IMAGE GENERATION & EDITING IN BEEBLE**
 
-*Covers Nano Banana Pro, 2, 2.1 and 2 Lite (Gemini image models) · Researched 9 Dec 2026*
+*Covers Nano Banana 3, Pro, 2, 2.1 and 2 Lite (Gemini image models) · Researched 9 Dec 2026, Nano Banana 3 added 11 Dec 2026*
 
 > **The short version:** write a full-sentence creative brief, not a list of keywords. Give the subject, what it's doing, where, how it's framed, and the style. For edits, say exactly what to change and then what to keep, and make one change per turn.
 
@@ -40,8 +40,9 @@ Google's recommended order:
 | --- | --- | --- | --- |
 | Nano Banana Pro | up to 6 | up to 5 | up to 3 |
 | Nano Banana 2 / 2.1 | up to 10 | up to 4 | — |
+| Nano Banana 3 | up to 10 | up to 4 | — |
 
-> Google allows up to 14 images in total. Beeble's Image Generator accepts up to 16 per run, depending on the model.
+> Google allows up to 14 images in total. The Nano Banana 3 split (10 objects, 4 characters) comes from Google's docs summary, not a stated table: check in the node. Beeble's Image Generator accepts up to 16 per run, depending on the model.
 
 - **Number each image and give it a role:** "Image 1 = the model (talent), image 2 = colour palette, image 3 = the location".
 - **Say what NOT to copy** from a reference, so its background or lighting doesn't bleed in: "use only the jacket from image 3, ignore its background".
@@ -62,18 +63,35 @@ Google's recommended order:
 | Nano Banana 2 | 4 (1K/2K) · 6 (4K) | Strong all-rounder |
 | Nano Banana 2.1 | 2 (1K) · 3 (2K) · 5 (4K) | Cheapest at high resolution |
 | Nano Banana 2 Lite | 2 (1K) | Fast drafts and ideas |
+| Nano Banana 3 | 2 (1K) · 3 (2K) · 7 (4K) · 18 (8K) | Newest: precise edits, layers, transparent backgrounds, up to 8K |
+| Nano Banana 3 Layers | 20 per run (up to 5 layers) | Splits a flat image into layers |
 
 - **Draft at 1K, then upscale or re-run at 2K/4K** once the composition is right. This saves credits and attempts.
 - Set the **aspect ratio** in the settings rather than describing it, and also mention the format ("vertical 4:5 poster") in the prompt.
 - Google's API has a "thinking level" (high helps dense text and layouts). Beeble may not expose this control, so I couldn't confirm whether you can set it there.
 
-## 6. What NOT to do
+## 6. Nano Banana 3: what's new and how to prompt it
+
+Released 8 Dec 2026. Google calls it its "most precise image model yet" and now says to use it for new projects.
+
+- **Same brief style as the others.** Google's photoreal template: *A photorealistic [shot type] of a [subject] in a [setting]. [Light]. Shot from a [camera angle] with a [lens type].* The more specific, the more control.
+- **Edit one object only.** It finds the object's exact outline from a description, a tap or a doodle, and edits it alone. Name the object precisely and still add the keep clause: "Keep everything else exactly the same."
+- **Hex colours and named fonts.** "Recolour the jacket to #2E1A47", "set the headline in Futura Bold". Put the exact text in quotes, as before.
+- **Transparent background.** Describe only the subject, or write "isolated on a transparent background". Don't write "white background" or "checkerboard". For glass or smoke, say it is semi-transparent.
+- **Layers** (Beeble: Nano Banana 3 Layers). Name each element you want as a layer (background, the person, the car, the title text) instead of only "split into layers". Ask it not to re-centre or crop.
+- **Crowded scenes:** draw a red box on a copy of the image and send the clean original with it.
+- **Resolution:** native 1K and 2K, upscale to 4K and 8K. Draft at 1K (2 credits), finish at 4K or 8K.
+- **New wide and tall formats:** 1:4, 4:1, 1:8 and 8:1, as well as the usual ratios.
+- **Better consistency** of the same subject over several edits and across reference images, and better text in other languages.
+- Every image carries SynthID and C2PA content credentials.
+
+## 7. What NOT to do
 
 - **Don't** use keyword soup ("woman, beach, 8k, ultra detailed, masterpiece"). Sentences work better.
 - **Don't** rely on negatives. There's no negative-prompt field. Say it positively: "an empty street", not "no cars". Save "no…" for short exclusions like "no logos, no extra text".
 - **Don't** stack several edits in one turn.
 
-## 7. Common problems & fixes
+## 8. Common problems & fixes
 
 | Problem | Fix |
 | --- | --- |
@@ -83,7 +101,7 @@ Google's recommended order:
 | Object moved when cut out or replaced | Add "keep the exact original position and size". |
 | Wrong facts in infographics or diagrams | Always check the numbers and labels yourself. |
 
-## 8. Example prompts
+## 9. Example prompts
 
 **GENERATE · PHOTOREAL PORTRAIT**
 
@@ -103,6 +121,18 @@ Using image 1, replace the blue ceramic mug on the desk with the matte black the
 A vertical 2:3 event poster for a summer night market. A lantern-lit street food alley, warm orange and deep navy palette (#F28C28, #1B2A4A), steam rising from the stalls. Headline "NIGHT BITES" in bold condensed sans-serif across the top, and "Fridays · 6PM–Midnight" small at the bottom centre. No other text, no logos.
 ```
 
+**NANO BANANA 3 · ONE-OBJECT EDIT WITH HEX COLOUR**
+
+```text
+In image 1, recolour only the leather jacket the man is wearing to deep aubergine #3B1F3F, matte finish, same creases and stitching. Keep his face, hair, pose, the background and the lighting exactly the same. Change nothing else.
+```
+
+**NANO BANANA 3 · TRANSPARENT ASSET**
+
+```text
+A vintage brass pocket watch, lid open, polished with fine scratches, isolated on a transparent background. Soft studio light from the upper left, a crisp edge all round. Square 1:1, 4K.
+```
+
 **REFERENCE SHEET FOR A CONSISTENT CHARACTER**
 
 ```text
@@ -113,7 +143,6 @@ Image 1 is the character. Create a character turnaround sheet of her on a plain 
 
 - [Google Cloud – Ultimate prompting guide for Nano Banana](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana)
 - [Google – Prompting tips for Nano Banana Pro](https://blog.google/products/gemini/prompting-tips-nano-banana-pro/)
+- [Google – Nano Banana 3 launch](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) (8 Dec 2026)
 - [Google AI Studio – Image generation docs](https://aistudio.google.com/docs/image-generation)
 - [Beeble – Credit policy](https://docs.beeble.ai/help/credit-policy) (credit costs)
-
-> Google's docs now also list a newer "Nano Banana 3", which Beeble's menu didn't show when this guide was researched.

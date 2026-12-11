@@ -18,7 +18,7 @@
 - Output 480p / 720p / 1080p at 30 fps. You can't mix video inputs with first/last-frame mode.
 - Name inputs by type and number: **Video 1, Image 1, Audio 1**.
 
-> In Beeble, Wan editing may appear as "Happy Wan" (listed with Edit and Extend). Check which Wan entry offers video input.
+> In Beeble, **Happy Wan** has three modes: **Create**, **Edit** and **Extend**. Reference videos and images go into **Create** (Reference Media 1 and 2). See section 3.
 
 ## 2. Prompt templates
 
@@ -35,7 +35,43 @@ EXTEND: Extend Video 1 by [N] s: [what happens next].
 - **Do** quote any dialogue, or write "No dialogue." Turn audio off if you don't need it.
 - **Don't** ask for exact on-screen text or long choreography.
 
-## 3. Normal video-to-video (filmed footage)
+## 3. Copy only the camera move (Happy Wan in Beeble)
+
+Use this when you want the **camera movement** of a source clip in a new scene, **without the actor** or anything else from that clip. For example: your filmed walk-in move, placed in an arena from a still image.
+
+> **Use Create, not Edit.** Edit keeps the content of the source video, actor included. Create with a reference video borrows only what you ask for, here the camera.
+
+### Set up the node
+
+| Input / setting | What to do |
+| --- | --- |
+| **Mode** | **Create** |
+| **Reference Media 1** | Your source video (camera move only) |
+| **Reference Media 2** | The background image (the scene to build) |
+| **Start Frame / End Frame** | Leave empty. Wan can't mix a reference video with first/last frames. |
+| **Duration** | Match the source clip's length. A different length stretches or squashes the camera move. |
+| **Aspect ratio** | Same as the source video. Crop the background image to match. |
+| **Resolution** | Test at 480p (3 credits/s) to check the camera match, then render at 1080p (9 credits/s). |
+| **Generate audio** | On for crowd or ambient noise, off if you'll add your own sound. |
+| **Enhance** | Don't use it. It rewrites the prompt and can drop the "camera movement only" wording. |
+
+In the prompt, type `@` and pick each input from the list so the mention links to it.
+
+**HAPPY WAN · CAMERA MOVE ONLY + BACKGROUND IMAGE**
+
+```text
+Generate a new scene set in the arena from @Reference Media 2, using the camera movement of @Reference Media 1. Copy the camera path, speed, pans, tilts, framing and timing of @Reference Media 1 exactly. Use only its camera motion: do not include the person or anything else from @Reference Media 1. The central walkway between the silver crowd barriers stays empty. On the left and right, packed crowds of fans lean over the barriers, cheering, clapping and raising their arms, some filming on phones, with natural varied movement. Keep the arena, barriers, backstage tunnel, upper stands, lighting truss, teal and warm orange lighting and haze from @Reference Media 2 unchanged. Realistic live-event footage, natural motion blur, one continuous shot with no cuts. No dialogue.
+```
+
+Swap the scene description for your own; keep the three key parts: **"using the camera movement of [video]"**, **"copy … exactly"** and **"do not include the person or anything else from [video]"**.
+
+### Tips
+
+- **Export the source clip at a constant frame rate** (24/25/30 fps). Don't stabilise it if the shake is part of the move you want.
+- **Keep the move simple.** Fast whip pans and orbits wider than about 45° are where Wan stops following the camera closely.
+- **If the actor still appears:** first run the clip through **Edit** with `Remove the person; everything else unchanged.`, then use that empty clip as Reference Media 1.
+
+## 4. Normal video-to-video (filmed footage)
 
 ### Prepare filmed footage before uploading
 
@@ -65,7 +101,7 @@ Edit video 1: transform the entire frame into a 1980s anime style with cel shadi
 Extend Video 1 backward by 3 s: before the clip starts, the door opens and she steps into the hallway carrying a box. Same lighting and handheld feel.
 ```
 
-## 4. Blender to Wan
+## 5. Blender to Wan
 
 ### Set up the Blender render
 
@@ -132,10 +168,11 @@ Extend Video 1 by 5 s: continue the camera orbit around the headphones as the st
 Edit video 1: replace the grey clay character with the knight in Image 1, polished steel armour and a red cloak; keep the walk animation, timing and camera unchanged. Overcast castle courtyard, wet cobblestones.
 ```
 
-## 5. Problems & fixes
+## 6. Problems & fixes
 
 | Problem | Fix |
 | --- | --- |
+| Actor from the source video shows up | Use **Create** with the video as reference media, not Edit, and say "use only its camera motion; do not include the person". |
 | It made a new clip instead of editing | Start with a trigger word: "Edit video 1: …" |
 | Random dialogue appears | Quote lines, or write "No dialogue." |
 | Upload rejected | Don't mix video inputs with first/last frames. Check the 30 s total limit. |
